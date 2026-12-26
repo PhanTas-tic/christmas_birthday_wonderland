@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>A Little Winter Wonderland ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#071426;--deep:#0b2038;--ice:#dff5ff;--muted:#a9c4d8;--gold:#f4d99b;--line:#ffffff22}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:#f4f8ff;font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+main{position:relative;z-index:3}.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,64px);background:linear-gradient(#071426bb,transparent);backdrop-filter:blur(8px)}
+.brand{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#d9ebf7}.top-actions{display:flex;gap:9px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:#0b203899;border-radius:50%;display:grid;place-items:center;transition:.25s}.icon-btn:hover{background:#ffffff20;transform:translateY(-2px)}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 70px;position:relative}
+.hero-inner{max-width:850px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.35em;text-transform:uppercase;margin-bottom:22px}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+h1{font-size:clamp(58px,10vw,124px);line-height:.88;margin:0;text-shadow:0 8px 50px #8bd7ff28;letter-spacing:-.045em}
+h1 span{display:block;color:#d8efff;font-style:italic;font-size:.72em;margin-top:13px}
+.hero-copy{max-width:520px;margin:28px auto 0;color:#b9d0e0;font-size:14px;line-height:1.9}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+.pill{border:1px solid #d8efff55;background:#dff5ff0d;border-radius:99px;padding:13px 21px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:.25s}
+.pill.primary{background:#e6f6ff;color:#10243a;border-color:#e6f6ff}.pill:hover{transform:translateY(-3px);box-shadow:0 10px 30px #8bd7ff22}
+.scroll-note{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.28em;color:#8caabe;text-transform:uppercase;display:flex;align-items:center;gap:12px}.scroll-note:before,.scroll-note:after{content:"";width:35px;height:1px;background:#8caabe55}
+.section{padding:110px 22px;max-width:1100px;margin:auto}.section-head{text-align:center;margin-bottom:52px}.kicker{color:var(--gold);font-size:10px;letter-spacing:.3em;text-transform:uppercase}.section h2{font-size:clamp(42px,6vw,72px);margin:12px 0}.sub{color:var(--muted);font-size:13px;line-height:1.9;max-width:560px;margin:auto}
+.glass{background:linear-gradient(135deg,#dff5ff12,#dff5ff05);border:1px solid #dff5ff24;box-shadow:0 25px 80px #0003,inset 0 1px #ffffff12;backdrop-filter:blur(18px);border-radius:24px}
+.memory-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.memory-card{padding:34px;min-height:260px;position:relative;overflow:hidden}.memory-card h3{font:500 34px "Cormorant Garamond",serif;margin:8px 0 12px}.memory-card p{color:#b6ccdc;font-size:13px;line-height:1.9;max-width:430px}.memory-card .number{font-size:10px;letter-spacing:.25em;color:var(--gold)}.memory-card.large{min-height:390px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#071426ee,#07142622),radial-gradient(ellipse at 75% 20%,#8ecce755,transparent 55%),#102b47}.memory-card.small{display:flex;flex-direction:column;justify-content:center}.spark{position:absolute;right:28px;top:24px;font-size:48px;color:#f4d99b88}
+.gift-stage{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.gift-copy h2{font-size:clamp(44px,6vw,72px);line-height:.95;margin:12px 0 20px}.gift-copy p{color:var(--muted);font-size:13px;line-height:2;max-width:430px}.gift-box-wrap{min-height:360px;display:grid;place-items:center;position:relative}.gift-box{width:170px;height:145px;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 25px 35px #0008)}.gift-box:hover{transform:translateY(-10px) rotateY(-8deg)}.box-body{position:absolute;bottom:0;width:170px;height:112px;background:linear-gradient(90deg,#9dbfd3,#d8edf5 48%,#83a9c2);border-radius:4px 4px 12px 12px}.box-body:before{content:"";position:absolute;left:72px;top:0;width:26px;height:100%;background:#d5b878}.box-lid{position:absolute;top:17px;left:-9px;width:188px;height:32px;border-radius:5px;background:linear-gradient(#f0dba7,#c4a66a);z-index:2;transition:transform .8s}.ribbon{position:absolute;left:72px;top:0;width:26px;height:100%;background:#e5c783;z-index:3}.bow{position:absolute;top:-13px;left:63px;width:45px;height:28px;z-index:4}.bow:before,.bow:after{content:"";position:absolute;width:27px;height:19px;border:7px solid #e5c783;border-radius:50% 50% 5px 50%;transform:rotate(25deg)}.bow:after{left:18px;transform:scaleX(-1) rotate(25deg)}.gift-box.open .box-lid{transform:translate(-18px,-75px) rotate(-20deg)}.gift-box.open{transform:translateY(-12px) rotateY(12deg)}.gift-hint{position:absolute;bottom:34px;font-size:10px;letter-spacing:.2em;color:#b9d0e0;text-transform:uppercase}
+.message-reveal{display:none;margin-top:24px;padding:22px 24px;border-left:1px solid var(--gold);background:#ffffff08;color:#e5f3fb;font:italic 23px "Cormorant Garamond",serif;line-height:1.4}.message-reveal.show{display:block;animation:fadeUp .8s both}
+.birthday{padding-top:40px}.birthday-panel{padding:clamp(28px,6vw,64px);text-align:center;position:relative;overflow:hidden}.birthday-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#f4d99b20,transparent 55%);pointer-events:none}.date{font-size:11px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase}.birthday-panel h2{font-size:clamp(55px,9vw,100px);line-height:.9;margin:20px 0}.birthday-panel h2 em{color:#d9efff}.birthday-panel p{max-width:570px;margin:0 auto;color:#b9d0e0;font-size:13px;line-height:2}.cake{width:150px;height:115px;margin:38px auto 12px;position:relative}.cake-base{position:absolute;bottom:0;left:15px;width:120px;height:65px;border-radius:10px 10px 20px 20px;background:linear-gradient(90deg,#b7d7e8,#f3f7f9,#a7c9dd);box-shadow:0 14px 30px #0005}.cake-base:before{content:"";position:absolute;top:20px;left:0;right:0;height:10px;background:#b6d8e8}.icing{position:absolute;bottom:48px;left:15px;width:120px;height:25px;border-radius:50%;background:#f7fbff}.icing:after{content:"";position:absolute;left:14px;top:12px;width:12px;height:20px;border-radius:0 0 10px 10px;background:#f7fbff;box-shadow:35px 1px #f7fbff,73px -2px #f7fbff}.candle{position:absolute;bottom:72px;left:72px;width:7px;height:31px;background:repeating-linear-gradient(45deg,#d6b878 0 5px,#fff 5px 10px);border-radius:3px}.flame{position:absolute;bottom:101px;left:68px;width:15px;height:22px;background:radial-gradient(ellipse at 50% 65%,#fff7c5 0 20%,#ffc76a 45%,#ff8b48 75%,transparent 76%);filter:drop-shadow(0 0 12px #ffc76a);animation:flicker .8s infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:rotate(5deg) scale(.9)}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wish-button{margin-top:30px}.footer{text-align:center;padding:50px 20px 70px;color:#7895aa;font-size:10px;letter-spacing:.18em;text-transform:uppercase}.footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:12px}
+.modal{position:fixed;inset:0;z-index:30;background:#020914c9;display:none;place-items:center;padding:20px;backdrop-filter:blur(12px)}.modal.show{display:grid}.modal-card{max-width:560px;width:100%;padding:clamp(28px,6vw,54px);text-align:center;position:relative;animation:fadeUp .5s both}.modal-card h2{font-size:52px;margin:10px 0}.modal-card p{color:#c3d7e4;line-height:2;font-size:13px}.close{position:absolute;right:17px;top:17px;border:1px solid var(--line);background:transparent;border-radius:50%;width:36px;height:36px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:20;background:#e6f6ff;color:#10243a;padding:11px 18px;border-radius:99px;font-size:11px;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Cinematic scroll experience */
+.scroll-progress{position:fixed;z-index:25;top:0;left:0;width:100%;height:2px;background:#ffffff12;pointer-events:none}.scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8bdcff,#f4d99b);box-shadow:0 0 12px #8bdcff}
+.scene-caption{position:fixed;z-index:9;left:clamp(18px,5vw,64px);bottom:22px;color:#d9edf8;font-size:9px;letter-spacing:.24em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;pointer-events:none;text-shadow:0 2px 12px #000}.scene-caption.visible{opacity:.8;transform:none}
+.transition-wash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 75%,#f4d99b25,transparent 60%);transition:opacity 1.2s}body.birthday-mode .transition-wash{opacity:1}body.birthday-mode{--night:#101a35;--deep:#18284a}
+.cinematic-section{position:relative;isolation:isolate}.reveal{opacity:0;transform:translateY(38px) scale(.985);filter:blur(4px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}.reveal.in-view{opacity:1;transform:none;filter:blur(0)}.reveal-delay-1{transition-delay:.12s}.reveal-delay-2{transition-delay:.24s}
+.hero-inner{animation:heroArrive 1.3s cubic-bezier(.2,.7,.2,1) both}@keyframes heroArrive{from{opacity:0;transform:translateY(26px) scale(.97);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.memory-card.in-view{box-shadow:0 30px 90px #0005,inset 0 1px #ffffff20;border-color:#dff5ff45}.gift-box-wrap:after{content:"";position:absolute;width:260px;height:90px;bottom:65px;border-radius:50%;background:#8bdcff18;filter:blur(28px);opacity:.45;transition:opacity .8s,transform .8s}.gift-box-wrap:has(.gift-box.open):after{opacity:1;transform:scale(1.35)}.gift-box.open{filter:drop-shadow(0 0 35px #f4d99b66)}body.birthday-mode .birthday-panel{border-color:#f4d99b66;box-shadow:0 25px 90px #f4d99b12,inset 0 1px #ffffff20}
+@media(max-width:720px){.scene-caption{bottom:14px;font-size:8px;left:16px}.reveal{transform:translateY(22px);filter:blur(2px)}.section{overflow:clip}.gift-box-wrap:after{bottom:42px}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}.hero-inner{animation:none}}
+
+@media(max-width:720px){.memory-grid,.gift-stage{grid-template-columns:1fr}.memory-card.large{min-height:300px}.gift-copy{text-align:center}.gift-copy p{margin:auto}.gift-box-wrap{min-height:300px}.section{padding:80px 18px}.topbar{padding:14px 17px}.brand{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="scene"></div><canvas id="snow"></canvas><div class="grain"></div><div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div><div class="scene-caption" id="sceneCaption">A quiet winter night ✦</div><div class="transition-wash" id="transitionWash" aria-hidden="true"></div>
+<header class="topbar"><div class="brand">✦ Thiệp chúc mừng sinh nhật Lê Thanh Mai <3</div><div class="top-actions"><button class="icon-btn" id="musicBtn" aria-label="Bật hoặc tắt nhạc">♫</button><button class="icon-btn" id="lightsBtn" aria-label="Đổi ánh sáng">✧</button></div></header>
+<main>
+<section class="hero cinematic-section" data-scene="A quiet winter night">
+ <div class="hero-inner">
+  <div class="eyebrow">December 26 — I wanna share you some thing...</div>
+  <h1>Merry Christmas<span>& a very happy birthday</span></h1>
+  <p class="hero-copy">Có những ngày cuối năm vốn đã lung linh. Nhưng ngày 26 tháng 12 còn đặc biệt hơn một chút — vì đó là ngày thế giới có thêm một người thật đáng quý.</p>
+  <div class="hero-buttons"><button class="pill primary" id="startBtn">Bắt đầu từ lời chúc giáng sinh ✦</button><button class="pill" id="surpriseBtn">Một bất ngờ nho nhỏ</button></div>
+ </div>
+ <div class="scroll-note">scroll to explore</div>
+</section>
+<section class="section cinematic-section" id="wonder" data-scene="The forest of little wonders">
+ <div class="section-head"><div class="kicker">01 / The wonder</div><h2>Một mùa đông dịu dàng</h2><p class="sub">Mong rằng giữa những ngày bận rộn, cậu vẫn tìm được một khoảng trời bình yên dành riêng cho mình.</p></div>
+ <div class="memory-grid">
+  <article class="glass memory-card large"><span class="number">Lời chúc giáng sinh</span><span class="spark">✧</span><h3>Chúc cho những ngày của cậu<br>thật êm đềm và tươi sáng.</h3><p>Chúc những điều nhỏ bé cũng đủ làm cậu vui: một bản nhạc hay, một buổi chiều đẹp, một tin nhắn bất ngờ và thật nhiều lý do để mỉm cười.</p></article>
+  <article class="glass memory-card small"><span class="number">Bên cạnh đó</span><h3>Một vài điều<br> tớ muốn chia sẻ.</h3><p>Mọi thứ bắt đầu từ chuyến đi định mệnh ở HCM và được gặp cậu. Từ việc lần đầu tiên tớ được 1 cậu nữ trò chuyện, nhắn tin; Được tặng quà giáng sinh lần đầu; Bối rối lúc chụp photobooth và cả việc lần đầu được tiếp xúc với 1 người con gái khiến tớ cảm thấy mới mẻ cũng như rất quý và trân trọng cậu... Tớ cảm thấy 1 cảm xúc gì đó rất khó tả!</p></article>
+ </div>
+</section>
+<section class="section cinematic-section" data-scene="A present beneath the tree">
+ <div class="gift-stage">
+  <div class="gift-copy"><div class="kicker">02 / Một món quà nho nhỏ</div><h2>Bắt đầu<br>unbox hộp quà<br><em>tớ tặng cậu nhé.</em></h2><p>Hãy mở hộp quà tớ gửi tặng cậu, sau đó đọc tấm thiệp này nha!</p><div id="message" class="message-reveal">Mong cậu luôn được yêu thương, được là chính mình và có đủ can đảm để theo đuổi những điều khiến trái tim cậu vui, hãy để cuộc đời của cậu thêm ý nghĩa và vui vẻ. Cảm ơn vì đã xuất hiện trên thế giới này. ✨</br> Lần đầu tớ chuẩn bị quà có thể không được đẹp và chu đáo, nhưng đó là cả tấm lòng của tớ với mong muốn cậu thêm vui vẻ khi bước sang tuổi mới <3</div></div>
+  <div class="gift-box-wrap"><button class="gift-box" id="gift" aria-label="Mở hộp quà"><span class="box-body"></span><span class="ribbon"></span><span class="box-lid"></span><span class="bow"></span></button><div class="gift-hint">✦ tap the gift to unwrap ✦</div></div>
+ </div>
+</section>
+<section class="section birthday cinematic-section" id="birthday" data-scene="A new year, a new wish">
+ <div class="section-head"><div class="kicker">03 / Ngày đặc biệt nhất của năm :></div><h2>Ước một điều ước nhé.</h2><p class="sub">Giáng sinh vừa khép lại, một ngày đặc biệt khác lại đến.</p></div>
+ <div class="glass birthday-panel">
+  <div class="date">26 · 12 · Thiệp chúc mừng sinh nhật</div>
+  <h2>Happy Birthday<br><em>to you.</em></h2>
+  <p>Chúc tuổi mới có thật nhiều niềm vui, sức khỏe, thật xinh gái (cái này tớ thích :>>>) những trải nghiệm đáng nhớ và những người luôn trân trọng cậu. Mong mọi điều tốt đẹp nhất sẽ đến với cậu — theo cách đẹp nhất, vào đúng thời điểm của nó.</p>
+  <div class="cake" aria-hidden="true"><div class="cake-base"></div><div class="icing"></div><div class="candle"></div><div class="flame" id="flame"></div></div>
+  <button class="pill primary wish-button" id="wishBtn">Make a wish ✦</button>
+ </div>
+</section>
+<section class="section cinematic-section" data-scene="A little note to keep" style="padding-top:30px">
+ <div class="section-head"><div class="kicker">04 / Trước khi kết thúc</div><h2>Góc tâm sự</h2><p class="sub">Đây là những điềm tớ muốn tâm sự và nếu cậu muốn có thể nói những điều cậu muốn chia sẻ với tớ nhé!</p><button class="pill wish-button" id="finalBtn">Open your final note</button></div>
+</section>
+<footer class="footer"><span class="star">✦</span>Made with a little code & a lot of warmth<br><span style="display:block;margin-top:10px;opacity:.65">December 25 — 26</span></footer>
+</main>
+<div class="modal" id="modal"><div class="glass modal-card"><button class="close" id="closeModal">×</button><div class="kicker">A wish just for you</div><h2 id="modalTitle">Make a wish ✦</h2><p id="modalText">Mong điều ước đẹp nhất của cậu sẽ tìm được đường thành hiện thực. Và trên hành trình ấy, mong cậu luôn có đủ niềm tin, sự bình yên và những người đồng hành tuyệt vời.</p><button class="pill primary" id="modalOk">Keep this little wish</button></div></div>
+<div class="toast" id="toast">A little magic ✦</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.querySelector('#scene');
+let scene,camera,renderer,treeGroup,lightsOn=true,mouseX=0,mouseY=0;
+try{
+ scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x071426,.022);
+ camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(0,2.8,13);
+ renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+ scene.add(new THREE.AmbientLight(0xa8d7f5,1.4));const moon=new THREE.DirectionalLight(0xc5e7ff,2.2);moon.position.set(-4,8,5);scene.add(moon);
+ const moonBall=new THREE.Mesh(new THREE.SphereGeometry(.55,32,32),new THREE.MeshBasicMaterial({color:0xe4f5ff}));moonBall.position.set(5,4,-5);scene.add(moonBall);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(.8,32,32),new THREE.MeshBasicMaterial({color:0x9edcff,transparent:true,opacity:.08}));halo.position.copy(moonBall.position);scene.add(halo);
+ treeGroup=new THREE.Group();treeGroup.position.set(3.6,-2.3,-2.3);scene.add(treeGroup);
+ const green=new THREE.MeshStandardMaterial({color:0x123c43,roughness:.9});
+ for(let i=0;i<5;i++){let r=2.0-i*.31,h=1.35;let cone=new THREE.Mesh(new THREE.ConeGeometry(r,h,9),green);cone.position.y=i*.82;treeGroup.add(cone)}
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.9,8),new THREE.MeshStandardMaterial({color:0x6b5948}));trunk.position.y=-.25;treeGroup.add(trunk);
+ const star=new THREE.Mesh(new THREE.OctahedronGeometry(.35),new THREE.MeshStandardMaterial({color:0xf5d58b,emissive:0x9c6b20,emissiveIntensity:.8}));star.position.y=4.1;treeGroup.add(star);
+ const colors=[0xf4d99b,0xa6dff4,0xf5f7ff,0xb7d6e8];for(let i=0;i<34;i++){let y=Math.random()*3.7,r=(2.05-y*.38)*(.75+Math.random()*.2),a=Math.random()*Math.PI*2;let orb=new THREE.Mesh(new THREE.SphereGeometry(.075+Math.random()*.045,12,12),new THREE.MeshStandardMaterial({color:colors[i%4],emissive:colors[i%4],emissiveIntensity:.28}));orb.position.set(Math.cos(a)*r,y,Math.sin(a)*r);treeGroup.add(orb)}
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshBasicMaterial({color:0x8fc5e8,transparent:true,opacity:.08}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-3.2,-1);scene.add(ground);
+ const stars=new THREE.Group();for(let i=0;i<180;i++){let p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,6,6),new THREE.MeshBasicMaterial({color:0xdff5ff,transparent:true,opacity:.3+Math.random()*.6}));p.position.set((Math.random()-.5)*24,Math.random()*13-4,-Math.random()*15);stars.add(p)}scene.add(stars);
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();treeGroup.rotation.y=Math.sin(t*.16)*.08;star.rotation.y=t*.7;camera.position.x+=(mouseX*.5-camera.position.x)*.015;camera.position.y+=(2.8+mouseY*.25-camera.position.y)*.015;camera.lookAt(0,0,0);stars.rotation.y=t*.008;renderer.render(scene,camera)}animate();
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2});
+ document.querySelector('#lightsBtn').addEventListener('click',()=>{lightsOn=!lightsOn;moon.intensity=lightsOn?2.2:.45;treeGroup.children.forEach((o,i)=>{if(i>6&&o.material.emissive)o.material.emissiveIntensity=lightsOn?.28:0});toast(lightsOn?'The lights are glowing ✦':'A softer winter night')});
+}catch(e){host.style.background='radial-gradient(ellipse at 70% 40%,#1a4561,#071426 65%)'}
+/* Canvas snowfall */
+const canvas=document.querySelector('#snow'),ctx=canvas.getContext('2d');let flakes=[];function resizeSnow(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(170,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,s:Math.random()*.7+.25,w:Math.random()*1.2-.6,a:Math.random()*.65+.15}))}resizeSnow();addEventListener('resize',resizeSnow);function snow(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(229,246,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w+Math.sin(f.y*.01)*.25;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}}requestAnimationFrame(snow)}snow();
+/* Gentle original chime made with Web Audio; no external song */
+let audioCtx=null,music=false,musicTimer=null;const musicBtn=document.querySelector('#musicBtn');function playNote(freq,duration=.7,when=0){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+when+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+when+duration);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+when);o.stop(audioCtx.currentTime+when+duration+.05)}
+function toggleMusic(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();music=!music;musicBtn.textContent=music?'♫':'♪';if(music){audioCtx.resume();let notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];let i=0;musicTimer=setInterval(()=>{if(!music)return;playNote(notes[i%notes.length],.9);if(i%4===0)playNote(notes[(i+3)%notes.length]*.5,1,.12);i++},650);toast('A tiny original winter melody ♪')}else{clearInterval(musicTimer);toast('The music is resting')}}
+musicBtn.addEventListener('click',toggleMusic);
+const modal=document.querySelector('#modal');function openModal(title,text){document.querySelector('#modalTitle').textContent=title;document.querySelector('#modalText').textContent=text;modal.classList.add('show')}function closeModal(){modal.classList.remove('show')}document.querySelector('#closeModal').onclick=closeModal;document.querySelector('#modalOk').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+let toastTimer;function toast(t){let el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+document.querySelector('#startBtn').onclick=()=>document.querySelector('#wonder').scrollIntoView({behavior:'smooth'});
+document.querySelector('#surpriseBtn').onclick=()=>openModal('A little surprise ✨','Mong mùa đông này dịu dàng với cậu. Mong cậu luôn gặp những điều tử tế, có thật nhiều khoảnh khắc đáng nhớ và biết rằng sự hiện diện của cậu khiến thế giới này thú vị hơn một chút.');
+document.querySelector('#gift').onclick=()=>{document.querySelector('#gift').classList.toggle('open');document.querySelector('#message').classList.add('show');toast('You found your little gift ✦')};
+document.querySelector('#wishBtn').onclick=()=>openModal('Make a wish ✦','Nhắm mắt một chút, nghĩ về điều cậu mong nhất. Không cần nói thành lời đâu — chỉ mong điều ước ấy sẽ lớn lên từng ngày và một ngày đẹp trời trở thành sự thật. Happy 26.12!');
+document.querySelector('#finalBtn').onclick=()=>openModal('To someone special,','Ngày sinh nhật của cậu rất đặc biệt, ngay sau giáng sinh, vậy nên tớ quyết định làm tấm thiệt với phong cách thơ mộng, chill choll như này á. Gặp cậu tớ ngại lắm, ngại cực kì vì thật ra từ lần cậu hỏi tớ muốn gì tớ đã định nói "Tớ thích cậu" rồi. Nói thật là hôm qua cậu kể chuyện hồi trước có người nói vậy á tớ thấy hơi nhột ;)). À mà còn bệnh của cậu, tớ thực sự không muốn nhắc đến đâu, nhưng tớ rất thương cậu, cũng muốn cùng cậu chia sẻ và hỗ trợ. Tớ không muốn mất đi một người như cậu, không muốn mất đi một người tớ quý. Vậy nên cậu hãy lạc quan lên nhé. Dù sao thì, chúc cậu sinh nhật vui vẻ, giáng sinh an lành. ✦');
+
+/* Scroll-driven story: native scrolling stays in control. */
+const progressBar=document.querySelector('#scrollProgress');const caption=document.querySelector('#sceneCaption');const chapters=[...document.querySelectorAll('.cinematic-section')];
+const revealTargets=[...document.querySelectorAll('.section-head,.memory-card,.gift-copy,.gift-box-wrap,.birthday-panel,.footer')];revealTargets.forEach((el,i)=>{el.classList.add('reveal');if(i%3===1)el.classList.add('reveal-delay-1');if(i%3===2)el.classList.add('reveal-delay-2')});
+const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -7% 0px'});revealTargets.forEach(el=>revealObserver.observe(el));
+let currentChapter='';const chapterObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const label=entry.target.dataset.scene||'A little winter magic';if(label!==currentChapter){currentChapter=label;caption.textContent=label+' ✦';caption.classList.add('visible')}if(entry.target.id==='birthday')document.body.classList.add('birthday-mode');else if(entry.target.id==='wonder')document.body.classList.remove('birthday-mode')}})},{threshold:.32});chapters.forEach(el=>chapterObserver.observe(el));
+let scheduled=false;function updateScrollWorld(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;progressBar.style.width=(p*100)+'%';if(typeof camera!=='undefined'&&camera){const compact=matchMedia('(max-width:720px)').matches;camera.position.z+=((compact?14:13)-p*1.1-camera.position.z)*.025;if(treeGroup){treeGroup.position.x+=(3.6-p*.9-treeGroup.position.x)*.02;treeGroup.rotation.z=Math.sin(p*Math.PI)*.025}}scheduled=false}
+addEventListener('scroll',()=>{if(!scheduled){requestAnimationFrame(updateScrollWorld);scheduled=true}},{passive:true});addEventListener('resize',updateScrollWorld);updateScrollWorld();
+let birthdaySparked=false;const birthdayObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting&&!birthdaySparked){birthdaySparked=true;for(let i=0;i<30;i++)flakes.push({x:Math.random()*innerWidth,y:-Math.random()*innerHeight*.5,r:1+Math.random()*2,s:1.2+Math.random()*1.5,w:(Math.random()-.5)*1.4,a:.8});toast('A new chapter begins ✦')}})},{threshold:.4});birthdayObserver.observe(document.querySelector('#birthday'));
+
+</script>
+</body></html>
